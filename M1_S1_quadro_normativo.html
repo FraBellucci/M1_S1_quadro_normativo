@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M1 S1 – Quadro Normativo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);min-height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.container{background:#fff;width:800px;height:550px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.header{background:linear-gradient(135deg,#0f3460,#533483);color:#fff;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.header-left h1{font-size:15px;font-weight:700}.header-left p{font-size:11px;opacity:.8;margin-top:1px}
+button{padding:7px 13px;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s}
+.btn-white{background:#fff;color:#0f3460}.btn-white:hover{background:#e8eaf6}
+.btn-outline{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}.btn-outline:hover{background:rgba(255,255,255,.25)}
+.btn-group{display:flex;gap:8px}
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.hidden{display:none!important}
+
+/* INSTRUCTIONS */
+.instr{padding:20px 25px;overflow-y:auto;flex:1}
+.instr h2{color:#0f3460;font-size:16px;margin-bottom:10px}
+.instr p,.instr li{font-size:13px;line-height:1.6;color:#444;margin-bottom:5px}
+.instr ul{margin-left:18px;margin-bottom:10px}
+.word-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.badge{background:#e8eaf6;border:2px solid #9fa8da;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:700;color:#3949ab}
+.start-btn{background:linear-gradient(135deg,#0f3460,#533483);color:#fff;padding:11px 32px;font-size:14px;border-radius:8px;display:block;margin:14px auto 0;box-shadow:0 4px 15px rgba(15,52,96,.4)}
+.start-btn:hover{transform:translateY(-2px)}
+
+/* GAME */
+.game-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.status-bar{display:flex;gap:20px;align-items:center;padding:7px 15px;background:#f5f5f5;border-bottom:1px solid #e0e0e0;flex-shrink:0;font-size:12px;color:#555}
+.status-bar span b{color:#0f3460;font-size:13px}
+.game-body{flex:1;display:flex;overflow:hidden}
+.grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 5px 10px 15px}
+.word-grid{display:grid;grid-template-columns:repeat(12,30px);gap:2px;user-select:none}
+.cell{width:30px;height:30px;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;cursor:pointer;background:#fff;transition:all .1s;border-radius:3px;color:#333}
+.cell:hover{background:#e8eaf6;border-color:#9fa8da}
+.cell.sel{background:#fff9c4;border-color:#f9a825}
+.cell.f0{background:#0f3460;color:#fff;border-color:#0f3460}
+.cell.f1{background:#533483;color:#fff;border-color:#533483}
+.cell.f2{background:#1565c0;color:#fff;border-color:#1565c0}
+.cell.f3{background:#00695c;color:#fff;border-color:#00695c}
+.cell.f4{background:#6a1b9a;color:#fff;border-color:#6a1b9a}
+.cell.f5{background:#c62828;color:#fff;border-color:#c62828}
+.cell.f6{background:#e65100;color:#fff;border-color:#e65100}
+.cell.f7{background:#558b2f;color:#fff;border-color:#558b2f}
+.panel{width:175px;padding:10px;background:#fafafa;border-left:1px solid #e0e0e0;overflow-y:auto;flex-shrink:0}
+.panel h3{font-size:11px;font-weight:700;color:#0f3460;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.witem{padding:5px 7px;margin-bottom:3px;border-radius:4px;font-size:11px;font-weight:600;background:#fff;border-left:3px solid #9fa8da;color:#333;transition:all .3s}
+.witem.found{background:#e8f5e9;border-left-color:#43a047;color:#2e7d32;text-decoration:line-through;opacity:.7}
+
+/* FEEDBACK */
+.fb-page{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.fb-box{text-align:center;max-width:480px}
+.fb-icon{font-size:55px;margin-bottom:12px}
+.fb-box h2{font-size:24px;font-weight:700;color:#0f3460;margin-bottom:8px}
+.fb-box p{font-size:13px;color:#555;line-height:1.6;margin-bottom:15px}
+.stats{display:flex;gap:10px;justify-content:center;margin-bottom:15px}
+.stat{background:#e8eaf6;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#3949ab}
+.fb-btns{display:flex;gap:10px;justify-content:center}
+.btn-prim{background:linear-gradient(135deg,#0f3460,#533483);color:#fff;padding:10px 24px;font-size:13px;border-radius:8px}
+.btn-sec{background:#78909c;color:#fff;padding:10px 24px;font-size:13px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h1>🔍 Word Search – Quadro Normativo di Riferimento</h1>
+      <p>Modulo 1 · Sezione 1</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="resetGame()">🔄 Ricomincia</button>
+      <button class="btn-white" onclick="window.close()">✕ Torna al Corso</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- INSTRUCTIONS -->
+    <div id="instrPage" class="instr">
+      <h2>🎯 Obiettivo</h2>
+      <p>Trova nella griglia le parole chiave del quadro normativo sulla sicurezza sul lavoro. Le parole possono essere nascoste in orizzontale, verticale o diagonale.</p>
+      <p style="margin-top:8px"><strong>Le 8 parole da trovare:</strong></p>
+      <div class="word-badges">
+        <span class="badge">DLGS81</span><span class="badge">DVR</span><span class="badge">RSPP</span>
+        <span class="badge">RLS</span><span class="badge">DATORE</span><span class="badge">MEDICO</span>
+        <span class="badge">VALUTAZIONE</span><span class="badge">PREPOSTO</span>
+      </div>
+      <ul>
+        <li>Clicca sulla prima lettera e trascina fino all'ultima</li>
+        <li>Le parole trovate vengono evidenziate e barrate dalla lista</li>
+        <li>Trova tutte e 8 le parole per completare l'attività</li>
+      </ul>
+      <p style="font-size:12px;color:#777;margin-top:6px">💡 <em>D.Lgs. 81/2008 (Testo Unico Sicurezza): la legge quadro che definisce obblighi, figure e strumenti della prevenzione.</em></p>
+      <button class="start-btn" onclick="startGame()">▶ Inizia il Gioco</button>
+    </div>
+
+    <!-- GAME -->
+    <div id="gamePage" class="game-wrap hidden">
+      <div class="status-bar">
+        <span>⏱ Tempo: <b id="timerVal">00:00</b></span>
+        <span>✅ Trovate: <b id="foundVal">0/8</b></span>
+        <span style="margin-left:auto;font-style:italic;color:#888">Clicca e trascina per selezionare</span>
+      </div>
+      <div class="game-body">
+        <div class="grid-wrap"><div class="word-grid" id="wordGrid"></div></div>
+        <div class="panel">
+          <h3>Parole da trovare</h3>
+          <div id="wordList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="fbPage" class="fb-page hidden">
+      <div class="fb-box">
+        <div class="fb-icon">🏛️</div>
+        <h2>Quadro Normativo Completato!</h2>
+        <p>Hai trovato tutti i termini chiave del D.Lgs. 81/2008.<br>Queste figure e strumenti sono il fondamento del sistema prevenzionistico italiano.</p>
+        <div class="stats">
+          <div class="stat" id="timeStat">Tempo: –</div>
+          <div class="stat">8/8 parole</div>
+        </div>
+        <div class="fb-btns">
+          <button class="btn-prim" onclick="resetGame()">🔄 Rigioca</button>
+          <button class="btn-sec" onclick="window.close()">Torna al Corso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS = ['DLGS81','DVR','RSPP','RLS','DATORE','MEDICO','VALUTAZIONE','PREPOSTO'];
+const GRID_SIZE = 12;
+let grid=[], foundWords=[], selecting=false, selectedCells=[], startTime=null, timerInterval=null;
+
+function createGrid(){
+  grid=Array(GRID_SIZE).fill(null).map(()=>Array(GRID_SIZE).fill(''));
+  const dirs=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1]];
+  [...WORDS].sort((a,b)=>b.length-a.length).forEach(word=>{
+    let placed=false,tries=0;
+    while(!placed&&tries<400){
+      const d=dirs[Math.floor(Math.random()*dirs.length)];
+      const r=Math.floor(Math.random()*GRID_SIZE),c=Math.floor(Math.random()*GRID_SIZE);
+      if(canPlace(word,r,c,d)){placeWord(word,r,c,d);placed=true;}
+      tries++;
+    }
+  });
+  for(let i=0;i<GRID_SIZE;i++)for(let j=0;j<GRID_SIZE;j++)if(!grid[i][j])grid[i][j]=String.fromCharCode(65+Math.floor(Math.random()*26));
+}
+function canPlace(w,r,c,[dr,dc]){
+  for(let i=0;i<w.length;i++){const nr=r+dr*i,nc=c+dc*i;if(nr<0||nr>=GRID_SIZE||nc<0||nc>=GRID_SIZE)return false;if(grid[nr][nc]&&grid[nr][nc]!==w[i])return false;}return true;
+}
+function placeWord(w,r,c,[dr,dc]){for(let i=0;i<w.length;i++)grid[r+dr*i][c+dc*i]=w[i];}
+
+function renderGrid(){
+  const el=document.getElementById('wordGrid');el.innerHTML='';
+  for(let i=0;i<GRID_SIZE;i++)for(let j=0;j<GRID_SIZE;j++){
+    const cell=document.createElement('div');cell.className='cell';
+    cell.textContent=grid[i][j];cell.dataset.r=i;cell.dataset.c=j;
+    cell.addEventListener('mousedown',onDown);
+    cell.addEventListener('mouseenter',onEnter);
+    cell.addEventListener('mouseup',onUp);
+    el.appendChild(cell);
+  }
+}
+function renderList(){
+  const el=document.getElementById('wordList');el.innerHTML='';
+  WORDS.forEach(w=>{
+    const d=document.createElement('div');d.className='witem'+(foundWords.includes(w)?' found':'');
+    d.id='w_'+w;d.textContent=w;el.appendChild(d);
+  });
+}
+function onDown(e){selecting=true;selectedCells=[e.target];e.target.classList.add('sel');}
+function onEnter(e){if(!selecting)return;if(!selectedCells.includes(e.target)){selectedCells.push(e.target);e.target.classList.add('sel');}}
+function onUp(){
+  if(!selecting)return;selecting=false;
+  const word=selectedCells.map(c=>c.textContent).join('');
+  const rev=word.split('').reverse().join('');
+  const match=WORDS.find(w=>w===word||w===rev);
+  if(match&&!foundWords.includes(match)){
+    const idx=foundWords.length;
+    foundWords.push(match);
+    selectedCells.forEach(c=>{c.classList.remove('sel');c.classList.add('f'+idx);});
+    document.getElementById('w_'+match).classList.add('found');
+    document.getElementById('foundVal').textContent=foundWords.length+'/8';
+    if(foundWords.length===WORDS.length)setTimeout(endGame,400);
+  } else {selectedCells.forEach(c=>c.classList.remove('sel'));}
+  selectedCells=[];
+}
+function updateTimer(){
+  const e=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('timerVal').textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+}
+function endGame(){
+  clearInterval(timerInterval);
+  const e=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('timeStat').textContent='Tempo: '+String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+  showPage('fbPage');
+}
+function startGame(){createGrid();renderGrid();renderList();startTime=Date.now();timerInterval=setInterval(updateTimer,1000);showPage('gamePage');}
+function resetGame(){foundWords=[];selectedCells=[];selecting=false;clearInterval(timerInterval);document.getElementById('foundVal').textContent='0/8';document.getElementById('timerVal').textContent='00:00';showPage('instrPage');}
+function showPage(id){['instrPage','gamePage','fbPage'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+document.addEventListener('selectstart',e=>{if(selecting)e.preventDefault();});
+document.addEventListener('mouseup',()=>{if(selecting)onUp();});
+</script>
+</body>
+</html>
